@@ -32,9 +32,6 @@
                     </div>
                 </div>
                 <div class="flex items-center space-x-4">
-                    <button id="searchToggle" class="p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200">
-                        <i data-lucide="search" class="w-5 h-5 text-gray-600"></i>
-                    </button>
                     <button id="adminToggle" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-all duration-200 hover:shadow-lg">
                         Admin Panel
                     </button>
@@ -42,29 +39,6 @@
             </div>
         </div>
     </nav>
-
-    <!-- Search Overlay -->
-    <div id="searchOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
-        <div class="flex items-center justify-center min-h-screen p-4">
-            <div class="bg-white rounded-xl max-w-2xl w-full p-6">
-                <div class="flex items-center space-x-4 mb-4">
-                    <i data-lucide="search" class="w-6 h-6 text-gray-400"></i>
-                    <input type="text" placeholder="Search shops, products, or offers..." class="flex-1 text-lg outline-none">
-                    <button id="closeSearch" class="p-2 hover:bg-gray-100 rounded-lg">
-                        <i data-lucide="x" class="w-5 h-5 text-gray-600"></i>
-                    </button>
-                </div>
-                <div class="border-t pt-4">
-                    <p class="text-sm text-gray-500 mb-2">Popular searches</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-gray-100 px-3 py-1 rounded-full text-sm cursor-pointer hover:bg-teal-100">Electronics</span>
-                        <span class="bg-gray-100 px-3 py-1 rounded-full text-sm cursor-pointer hover:bg-teal-100">Fashion</span>
-                        <span class="bg-gray-100 px-3 py-1 rounded-full text-sm cursor-pointer hover:bg-teal-100">Food Court</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Customer Portal -->
     <div id="customerPortal" class="pt-16">
@@ -617,9 +591,6 @@
         // --- DOM ELEMENT SELECTORS ---
         const mainNav = document.getElementById('mainNav');
         const adminNav = document.getElementById('adminNav');
-        const searchToggle = document.getElementById('searchToggle');
-        const searchOverlay = document.getElementById('searchOverlay');
-        const closeSearch = document.getElementById('closeSearch');
         const adminToggle = document.getElementById('adminToggle');
         const customerPortal = document.getElementById('customerPortal');
         const adminPanel = document.getElementById('adminPanel');
@@ -676,9 +647,6 @@
 
 
         // --- UI TOGGLE LOGIC ---
-        searchToggle.addEventListener('click', () => searchOverlay.classList.remove('hidden'));
-        closeSearch.addEventListener('click', () => searchOverlay.classList.add('hidden'));
-        
         const goToCustomerPortal = () => {
             adminPanel.classList.add('hidden');
             adminNav.classList.add('hidden');
@@ -1118,7 +1086,7 @@
         const SHOPS_PER_PAGE = 6;
 
         const renderFilterCheckboxes = (container, items, groupName) => {
-            if (!container) return; // Guard clause
+            if (!container) return; 
             container.innerHTML = '';
             items.forEach(item => {
                 const label = document.createElement('label');
@@ -1152,14 +1120,12 @@
             
             directoryResultCount.textContent = `${filteredShops.length} shop(s) found.`;
             
-            // Pagination logic
             const totalPages = Math.ceil(filteredShops.length / SHOPS_PER_PAGE);
             if (currentPage > totalPages && totalPages > 0) {
                 currentPage = totalPages;
             } else if (totalPages === 0) {
                 currentPage = 1;
             }
-
 
             const start = (currentPage - 1) * SHOPS_PER_PAGE;
             const end = start + SHOPS_PER_PAGE;
@@ -1221,7 +1187,7 @@
             totalShopsStat.textContent = allShops.length;
             renderAdminShops(allShops);
             renderCustomerShops(featuredShopsContainer, allShops, 3);
-            applyAndRenderDirectory(); // Initial render for directory
+            applyAndRenderDirectory(); 
         }, err => console.error("Error fetching shops:", err));
 
         db.collection('categories').onSnapshot(snapshot => {
@@ -1261,7 +1227,7 @@
 
                     customerPortal.classList.add('hidden');
                     shopDetailView.classList.remove('hidden');
-                    window.scrollTo(0, 0); // Scroll to top
+                    window.scrollTo(0, 0); 
                 }
             });
         };
@@ -1277,10 +1243,8 @@
             if(categoryCard) {
                 const category = categoryCard.dataset.category;
                 
-                // Scroll to directory
                 document.getElementById('directory').scrollIntoView({ behavior: 'smooth' });
 
-                // Reset filters and apply the new one
                 resetFiltersBtn.click();
                 const categoryCheckbox = directoryCategoryFilters.querySelector(`input[value="${category}"]`);
                 if(categoryCheckbox) {
